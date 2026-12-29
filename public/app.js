@@ -137,15 +137,17 @@ async function deleteDream(id) {
     }
 }
  
-// Format date
 function formatDate(dateString) {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
+    const date = new Date(dateString.replace(' ', 'T') + 'Z');
+
+    return date.toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
         year: 'numeric',
         month: 'long',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        hour12: true
     });
 }
 
