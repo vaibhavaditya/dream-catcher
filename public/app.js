@@ -131,6 +131,7 @@ async function deleteDream(id) {
         }
         
         await loadDreams();
+        
     } catch (error) {
         console.error('Error:', error);
     }
