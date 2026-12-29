@@ -1,7 +1,8 @@
 import OpenAI from 'openai';
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-  });
+    apiKey: process.env.OPENAI_API_KEY,
+    baseURL: process.env.OPENAI_URL  
+});
 
 // Call OpenAI API for dream interpretation
 export async function getDreamInterpretation(dreamText) {
@@ -9,7 +10,7 @@ export async function getDreamInterpretation(dreamText) {
     throw new Error('Server misconfigured: OPENAI_API_KEY is missing');
   }
 
-  const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+  const model = process.env.OPENAI_MODEL || "openai/gpt-oss-20b";;
 
   try {
     const message = await openai.chat.completions.create({
